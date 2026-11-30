@@ -17,12 +17,15 @@ import { Route as Cache3RouteImport } from './routes/cache-3'
 import { Route as Cache4RouteImport } from './routes/cache-4'
 import { Route as Cache4NewRouteImport } from './routes/cache-4-new'
 import { Route as Cache5RouteImport } from './routes/cache-5'
+import { Route as Cache6RouteImport } from './routes/cache-6'
 import { Route as ChocRouteImport } from './routes/choc'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EauRouteImport } from './routes/eau'
 import { Route as FigeeRouteImport } from './routes/figee'
 import { Route as LaboRouteImport } from './routes/labo'
 import { Route as ManuscritRouteImport } from './routes/manuscrit'
+import { Route as MareeRouteImport } from './routes/maree'
+import { Route as MareeRevueRouteImport } from './routes/maree-revue'
 import { Route as NavBulleRouteImport } from './routes/nav-bulle'
 import { Route as VideoRouteImport } from './routes/video'
 
@@ -66,6 +69,11 @@ const Cache5Route = Cache5RouteImport.update({
   path: '/cache-5',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Cache6Route = Cache6RouteImport.update({
+  id: '/cache-6',
+  path: '/cache-6',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ChocRoute = ChocRouteImport.update({
   id: '/choc',
   path: '/choc',
@@ -96,6 +104,16 @@ const ManuscritRoute = ManuscritRouteImport.update({
   path: '/manuscrit',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MareeRoute = MareeRouteImport.update({
+  id: '/maree',
+  path: '/maree',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MareeRevueRoute = MareeRevueRouteImport.update({
+  id: '/maree-revue',
+  path: '/maree-revue',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NavBulleRoute = NavBulleRouteImport.update({
   id: '/nav-bulle',
   path: '/nav-bulle',
@@ -116,12 +134,15 @@ export interface FileRoutesByFullPath {
   '/cache-4': typeof Cache4Route
   '/cache-4-new': typeof Cache4NewRoute
   '/cache-5': typeof Cache5Route
+  '/cache-6': typeof Cache6Route
   '/choc': typeof ChocRoute
   '/contact': typeof ContactRoute
   '/eau': typeof EauRoute
   '/figee': typeof FigeeRoute
   '/labo': typeof LaboRoute
   '/manuscrit': typeof ManuscritRoute
+  '/maree': typeof MareeRoute
+  '/maree-revue': typeof MareeRevueRoute
   '/nav-bulle': typeof NavBulleRoute
   '/video': typeof VideoRoute
 }
@@ -134,12 +155,15 @@ export interface FileRoutesByTo {
   '/cache-4': typeof Cache4Route
   '/cache-4-new': typeof Cache4NewRoute
   '/cache-5': typeof Cache5Route
+  '/cache-6': typeof Cache6Route
   '/choc': typeof ChocRoute
   '/contact': typeof ContactRoute
   '/eau': typeof EauRoute
   '/figee': typeof FigeeRoute
   '/labo': typeof LaboRoute
   '/manuscrit': typeof ManuscritRoute
+  '/maree': typeof MareeRoute
+  '/maree-revue': typeof MareeRevueRoute
   '/nav-bulle': typeof NavBulleRoute
   '/video': typeof VideoRoute
 }
@@ -153,12 +177,15 @@ export interface FileRoutesById {
   '/cache-4': typeof Cache4Route
   '/cache-4-new': typeof Cache4NewRoute
   '/cache-5': typeof Cache5Route
+  '/cache-6': typeof Cache6Route
   '/choc': typeof ChocRoute
   '/contact': typeof ContactRoute
   '/eau': typeof EauRoute
   '/figee': typeof FigeeRoute
   '/labo': typeof LaboRoute
   '/manuscrit': typeof ManuscritRoute
+  '/maree': typeof MareeRoute
+  '/maree-revue': typeof MareeRevueRoute
   '/nav-bulle': typeof NavBulleRoute
   '/video': typeof VideoRoute
 }
@@ -173,12 +200,15 @@ export interface FileRouteTypes {
     | '/cache-4'
     | '/cache-4-new'
     | '/cache-5'
+    | '/cache-6'
     | '/choc'
     | '/contact'
     | '/eau'
     | '/figee'
     | '/labo'
     | '/manuscrit'
+    | '/maree'
+    | '/maree-revue'
     | '/nav-bulle'
     | '/video'
   fileRoutesByTo: FileRoutesByTo
@@ -191,12 +221,15 @@ export interface FileRouteTypes {
     | '/cache-4'
     | '/cache-4-new'
     | '/cache-5'
+    | '/cache-6'
     | '/choc'
     | '/contact'
     | '/eau'
     | '/figee'
     | '/labo'
     | '/manuscrit'
+    | '/maree'
+    | '/maree-revue'
     | '/nav-bulle'
     | '/video'
   id:
@@ -209,12 +242,15 @@ export interface FileRouteTypes {
     | '/cache-4'
     | '/cache-4-new'
     | '/cache-5'
+    | '/cache-6'
     | '/choc'
     | '/contact'
     | '/eau'
     | '/figee'
     | '/labo'
     | '/manuscrit'
+    | '/maree'
+    | '/maree-revue'
     | '/nav-bulle'
     | '/video'
   fileRoutesById: FileRoutesById
@@ -228,12 +264,15 @@ export interface RootRouteChildren {
   Cache4Route: typeof Cache4Route
   Cache4NewRoute: typeof Cache4NewRoute
   Cache5Route: typeof Cache5Route
+  Cache6Route: typeof Cache6Route
   ChocRoute: typeof ChocRoute
   ContactRoute: typeof ContactRoute
   EauRoute: typeof EauRoute
   FigeeRoute: typeof FigeeRoute
   LaboRoute: typeof LaboRoute
   ManuscritRoute: typeof ManuscritRoute
+  MareeRoute: typeof MareeRoute
+  MareeRevueRoute: typeof MareeRevueRoute
   NavBulleRoute: typeof NavBulleRoute
   VideoRoute: typeof VideoRoute
 }
@@ -296,6 +335,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Cache5RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cache-6': {
+      id: '/cache-6'
+      path: '/cache-6'
+      fullPath: '/cache-6'
+      preLoaderRoute: typeof Cache6RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/choc': {
       id: '/choc'
       path: '/choc'
@@ -338,6 +384,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ManuscritRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/maree': {
+      id: '/maree'
+      path: '/maree'
+      fullPath: '/maree'
+      preLoaderRoute: typeof MareeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/maree-revue': {
+      id: '/maree-revue'
+      path: '/maree-revue'
+      fullPath: '/maree-revue'
+      preLoaderRoute: typeof MareeRevueRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/nav-bulle': {
       id: '/nav-bulle'
       path: '/nav-bulle'
@@ -364,12 +424,15 @@ const rootRouteChildren: RootRouteChildren = {
   Cache4Route: Cache4Route,
   Cache4NewRoute: Cache4NewRoute,
   Cache5Route: Cache5Route,
+  Cache6Route: Cache6Route,
   ChocRoute: ChocRoute,
   ContactRoute: ContactRoute,
   EauRoute: EauRoute,
   FigeeRoute: FigeeRoute,
   LaboRoute: LaboRoute,
   ManuscritRoute: ManuscritRoute,
+  MareeRoute: MareeRoute,
+  MareeRevueRoute: MareeRevueRoute,
   NavBulleRoute: NavBulleRoute,
   VideoRoute: VideoRoute,
 }

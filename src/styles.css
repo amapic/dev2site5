@@ -1561,3 +1561,225 @@ select.bt-input { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   .manuscrit-arrow { animation: none; }
 }
+
+/* ------------------------------------------------------------------ */
+/* /maree : banc de revue des brouillons vidéo « La Marée »            */
+/* ------------------------------------------------------------------ */
+.maree-page {
+  min-height: 100vh;
+  background: #0d1420;
+  color: #dce6ef;
+  padding: 4rem clamp(1rem, 5vw, 4rem);
+  font-family: system-ui, sans-serif;
+}
+.maree-header { max-width: 60rem; margin: 0 auto 3rem; }
+.maree-header h1 {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  margin-bottom: 1rem;
+}
+.maree-header p { line-height: 1.7; opacity: 0.85; }
+.maree-grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
+  gap: 2.5rem;
+  max-width: 80rem;
+  margin: 0 auto;
+}
+.maree-carte {
+  margin: 0;
+  background: #131c2b;
+  border: 1px solid #22314a;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+.maree-carte video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+.maree-carte figcaption { padding: 1.1rem 1.3rem 1.4rem; }
+.maree-carte h2 { font-size: 1.05rem; font-weight: 600; margin: 0 0 0.5rem; }
+.maree-carte p { font-size: 0.9rem; line-height: 1.6; opacity: 0.85; margin: 0 0 0.6rem; }
+.maree-carte .maree-prompt { font-size: 0.8rem; opacity: 0.6; margin: 0; }
+
+/* ------------------------------------------------------------------ */
+/* /maree : le site « La Marée » — scènes vidéo pilotées au scroll     */
+/* ------------------------------------------------------------------ */
+.lm-page { background: #0d1420; }
+
+/* Une scène : piste de scroll (hauteur inline) + vidéo sticky plein écran */
+.lm-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+.lm-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000;
+}
+.lm-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 2rem clamp(1rem, 6vw, 5rem);
+  pointer-events: none;
+}
+.lm-overlay button { pointer-events: auto; }
+.lm-texte {
+  max-width: 44rem;
+  color: #f2f6fa;
+  text-shadow: 0 1px 14px rgba(6, 12, 20, 0.85), 0 0 2px rgba(6, 12, 20, 0.9);
+  font-family: system-ui, sans-serif;
+}
+.lm-texte h1 {
+  font-size: clamp(3rem, 10vw, 6.5rem);
+  font-weight: 200;
+  letter-spacing: 0.14em;
+  margin: 0 0 1rem;
+}
+.lm-texte h2 {
+  font-size: clamp(1.5rem, 4vw, 2.4rem);
+  font-weight: 300;
+  letter-spacing: 0.03em;
+  margin: 0 0 1.2rem;
+}
+.lm-texte p {
+  font-size: clamp(1rem, 2.2vw, 1.2rem);
+  line-height: 1.75;
+  margin: 0 auto;
+}
+.lm-soustitre { opacity: 0.92; }
+.lm-aide {
+  margin-top: 3rem !important;
+  font-size: 0.85rem !important;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+/* Témoignages : citations empilées */
+.lm-texte blockquote {
+  margin: 1.4rem auto;
+  max-width: 34rem;
+  font-size: clamp(0.95rem, 2vw, 1.1rem);
+  line-height: 1.6;
+  font-style: italic;
+}
+.lm-texte cite {
+  display: block;
+  margin-top: 0.35rem;
+  font-style: normal;
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+/* Bifurcation : deux choix côte à côte */
+.lm-boutons {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+.lm-boutons button {
+  display: grid;
+  gap: 0.4rem;
+  padding: 1.4rem 2.2rem;
+  background: rgba(10, 18, 30, 0.55);
+  border: 1px solid rgba(220, 230, 240, 0.35);
+  border-radius: 0.4rem;
+  color: #f2f6fa;
+  font-size: 1.05rem;
+  font-family: inherit;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: border-color 0.25s, background 0.25s;
+}
+.lm-boutons button:hover {
+  border-color: rgba(220, 230, 240, 0.9);
+  background: rgba(10, 18, 30, 0.8);
+}
+.lm-boutons small { opacity: 0.7; font-size: 0.85rem; }
+/* Nuit : stats en ligne */
+.lm-stats {
+  list-style: none;
+  display: flex;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  justify-content: center;
+  padding: 0;
+  margin: 2rem 0 1rem;
+}
+.lm-stats li { display: grid; gap: 0.3rem; font-size: 0.95rem; opacity: 0.9; }
+.lm-stats strong { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 300; }
+.lm-note { font-size: 0.8rem !important; opacity: 0.55 !important; margin-top: 0.8rem !important; }
+/* reduced-motion : tout le texte visible */
+@media (prefers-reduced-motion: reduce) {
+  .lm-overlay { opacity: 1 !important; }
+}
+/* Contact */
+.lm-contact {
+  min-height: 100vh;
+  background: #0d1420;
+  color: #dce6ef;
+  padding: 5rem clamp(1rem, 6vw, 5rem) 3rem;
+  font-family: system-ui, sans-serif;
+  display: grid;
+  gap: 3rem;
+  justify-items: center;
+  align-content: start;
+}
+.lm-contact h2 {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 300;
+  letter-spacing: 0.03em;
+  text-align: center;
+}
+.lm-contact form {
+  display: grid;
+  gap: 1.2rem;
+  width: min(34rem, 100%);
+}
+.lm-contact label {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+.lm-contact input,
+.lm-contact textarea {
+  background: #131c2b;
+  border: 1px solid #22314a;
+  border-radius: 0.35rem;
+  color: #eef4f9;
+  padding: 0.7rem 0.9rem;
+  font: inherit;
+  resize: vertical;
+}
+.lm-contact input:focus,
+.lm-contact textarea:focus { outline: 1px solid #4c6a8f; }
+.lm-contact form > button {
+  justify-self: start;
+  padding: 0.75rem 2rem;
+  background: #1a2c42;
+  border: 1px solid #35506f;
+  border-radius: 0.35rem;
+  color: #eef4f9;
+  font: inherit;
+  cursor: pointer;
+}
+.lm-contact form > button:hover { background: #22395a; }
+.lm-merci { font-size: 1.1rem; opacity: 0.9; }
+.lm-rivage { margin: 0; max-width: 46rem; }
+.lm-rivage img { display: block; width: 100%; height: auto; border-radius: 0.4rem; }
+.lm-pied {
+  width: 100%;
+  border-top: 1px solid #1c2940;
+  padding-top: 1.5rem;
+  font-size: 0.85rem;
+  opacity: 0.6;
+  text-align: center;
+}
+.lm-pied a { color: #9db8d2; }
