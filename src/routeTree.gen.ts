@@ -18,6 +18,8 @@ import { Route as Cache4RouteImport } from './routes/cache-4'
 import { Route as Cache4NewRouteImport } from './routes/cache-4-new'
 import { Route as Cache5RouteImport } from './routes/cache-5'
 import { Route as Cache6RouteImport } from './routes/cache-6'
+import { Route as Cache7RouteImport } from './routes/cache-7'
+import { Route as Cache8RouteImport } from './routes/cache-8'
 import { Route as ChocRouteImport } from './routes/choc'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EauRouteImport } from './routes/eau'
@@ -72,6 +74,16 @@ const Cache5Route = Cache5RouteImport.update({
 const Cache6Route = Cache6RouteImport.update({
   id: '/cache-6',
   path: '/cache-6',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Cache7Route = Cache7RouteImport.update({
+  id: '/cache-7',
+  path: '/cache-7',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Cache8Route = Cache8RouteImport.update({
+  id: '/cache-8',
+  path: '/cache-8',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ChocRoute = ChocRouteImport.update({
@@ -135,6 +147,8 @@ export interface FileRoutesByFullPath {
   '/cache-4-new': typeof Cache4NewRoute
   '/cache-5': typeof Cache5Route
   '/cache-6': typeof Cache6Route
+  '/cache-7': typeof Cache7Route
+  '/cache-8': typeof Cache8Route
   '/choc': typeof ChocRoute
   '/contact': typeof ContactRoute
   '/eau': typeof EauRoute
@@ -156,6 +170,8 @@ export interface FileRoutesByTo {
   '/cache-4-new': typeof Cache4NewRoute
   '/cache-5': typeof Cache5Route
   '/cache-6': typeof Cache6Route
+  '/cache-7': typeof Cache7Route
+  '/cache-8': typeof Cache8Route
   '/choc': typeof ChocRoute
   '/contact': typeof ContactRoute
   '/eau': typeof EauRoute
@@ -178,6 +194,8 @@ export interface FileRoutesById {
   '/cache-4-new': typeof Cache4NewRoute
   '/cache-5': typeof Cache5Route
   '/cache-6': typeof Cache6Route
+  '/cache-7': typeof Cache7Route
+  '/cache-8': typeof Cache8Route
   '/choc': typeof ChocRoute
   '/contact': typeof ContactRoute
   '/eau': typeof EauRoute
@@ -201,6 +219,8 @@ export interface FileRouteTypes {
     | '/cache-4-new'
     | '/cache-5'
     | '/cache-6'
+    | '/cache-7'
+    | '/cache-8'
     | '/choc'
     | '/contact'
     | '/eau'
@@ -222,6 +242,8 @@ export interface FileRouteTypes {
     | '/cache-4-new'
     | '/cache-5'
     | '/cache-6'
+    | '/cache-7'
+    | '/cache-8'
     | '/choc'
     | '/contact'
     | '/eau'
@@ -243,6 +265,8 @@ export interface FileRouteTypes {
     | '/cache-4-new'
     | '/cache-5'
     | '/cache-6'
+    | '/cache-7'
+    | '/cache-8'
     | '/choc'
     | '/contact'
     | '/eau'
@@ -265,6 +289,8 @@ export interface RootRouteChildren {
   Cache4NewRoute: typeof Cache4NewRoute
   Cache5Route: typeof Cache5Route
   Cache6Route: typeof Cache6Route
+  Cache7Route: typeof Cache7Route
+  Cache8Route: typeof Cache8Route
   ChocRoute: typeof ChocRoute
   ContactRoute: typeof ContactRoute
   EauRoute: typeof EauRoute
@@ -340,6 +366,20 @@ declare module '@tanstack/react-router' {
       path: '/cache-6'
       fullPath: '/cache-6'
       preLoaderRoute: typeof Cache6RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cache-7': {
+      id: '/cache-7'
+      path: '/cache-7'
+      fullPath: '/cache-7'
+      preLoaderRoute: typeof Cache7RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cache-8': {
+      id: '/cache-8'
+      path: '/cache-8'
+      fullPath: '/cache-8'
+      preLoaderRoute: typeof Cache8RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/choc': {
@@ -425,6 +465,8 @@ const rootRouteChildren: RootRouteChildren = {
   Cache4NewRoute: Cache4NewRoute,
   Cache5Route: Cache5Route,
   Cache6Route: Cache6Route,
+  Cache7Route: Cache7Route,
+  Cache8Route: Cache8Route,
   ChocRoute: ChocRoute,
   ContactRoute: ContactRoute,
   EauRoute: EauRoute,
