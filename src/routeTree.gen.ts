@@ -23,6 +23,7 @@ import { Route as Cache7RouteImport } from './routes/cache-7'
 import { Route as Cache8RouteImport } from './routes/cache-8'
 import { Route as Cache9RouteImport } from './routes/cache-9'
 import { Route as ChocRouteImport } from './routes/choc'
+import { Route as ComputationsRouteImport } from './routes/computations'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EauRouteImport } from './routes/eau'
 import { Route as FigeeRouteImport } from './routes/figee'
@@ -103,6 +104,11 @@ const ChocRoute = ChocRouteImport.update({
   path: '/choc',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ComputationsRoute = ComputationsRouteImport.update({
+  id: '/computations',
+  path: '/computations',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
@@ -164,6 +170,7 @@ export interface FileRoutesByFullPath {
   '/cache-8': typeof Cache8Route
   '/cache-9': typeof Cache9Route
   '/choc': typeof ChocRoute
+  '/computations': typeof ComputationsRoute
   '/contact': typeof ContactRoute
   '/eau': typeof EauRoute
   '/figee': typeof FigeeRoute
@@ -189,6 +196,7 @@ export interface FileRoutesByTo {
   '/cache-8': typeof Cache8Route
   '/cache-9': typeof Cache9Route
   '/choc': typeof ChocRoute
+  '/computations': typeof ComputationsRoute
   '/contact': typeof ContactRoute
   '/eau': typeof EauRoute
   '/figee': typeof FigeeRoute
@@ -215,6 +223,7 @@ export interface FileRoutesById {
   '/cache-8': typeof Cache8Route
   '/cache-9': typeof Cache9Route
   '/choc': typeof ChocRoute
+  '/computations': typeof ComputationsRoute
   '/contact': typeof ContactRoute
   '/eau': typeof EauRoute
   '/figee': typeof FigeeRoute
@@ -242,6 +251,7 @@ export interface FileRouteTypes {
     | '/cache-8'
     | '/cache-9'
     | '/choc'
+    | '/computations'
     | '/contact'
     | '/eau'
     | '/figee'
@@ -267,6 +277,7 @@ export interface FileRouteTypes {
     | '/cache-8'
     | '/cache-9'
     | '/choc'
+    | '/computations'
     | '/contact'
     | '/eau'
     | '/figee'
@@ -292,6 +303,7 @@ export interface FileRouteTypes {
     | '/cache-8'
     | '/cache-9'
     | '/choc'
+    | '/computations'
     | '/contact'
     | '/eau'
     | '/figee'
@@ -318,6 +330,7 @@ export interface RootRouteChildren {
   Cache8Route: typeof Cache8Route
   Cache9Route: typeof Cache9Route
   ChocRoute: typeof ChocRoute
+  ComputationsRoute: typeof ComputationsRoute
   ContactRoute: typeof ContactRoute
   EauRoute: typeof EauRoute
   FigeeRoute: typeof FigeeRoute
@@ -429,6 +442,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ChocRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/computations': {
+      id: '/computations'
+      path: '/computations'
+      fullPath: '/computations'
+      preLoaderRoute: typeof ComputationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact': {
       id: '/contact'
       path: '/contact'
@@ -510,6 +530,7 @@ const rootRouteChildren: RootRouteChildren = {
   Cache8Route: Cache8Route,
   Cache9Route: Cache9Route,
   ChocRoute: ChocRoute,
+  ComputationsRoute: ComputationsRoute,
   ContactRoute: ContactRoute,
   EauRoute: EauRoute,
   FigeeRoute: FigeeRoute,
