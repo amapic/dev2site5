@@ -26,12 +26,14 @@ import { Route as ChocRouteImport } from './routes/choc'
 import { Route as ComputationsRouteImport } from './routes/computations'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EauRouteImport } from './routes/eau'
+import { Route as EnseigneRouteImport } from './routes/enseigne'
 import { Route as FigeeRouteImport } from './routes/figee'
 import { Route as LaboRouteImport } from './routes/labo'
 import { Route as ManuscritRouteImport } from './routes/manuscrit'
 import { Route as MareeRouteImport } from './routes/maree'
 import { Route as MareeRevueRouteImport } from './routes/maree-revue'
 import { Route as NavBulleRouteImport } from './routes/nav-bulle'
+import { Route as RefletRouteImport } from './routes/reflet'
 import { Route as VideoRouteImport } from './routes/video'
 
 const IndexRoute = IndexRouteImport.update({
@@ -119,6 +121,11 @@ const EauRoute = EauRouteImport.update({
   path: '/eau',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnseigneRoute = EnseigneRouteImport.update({
+  id: '/enseigne',
+  path: '/enseigne',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FigeeRoute = FigeeRouteImport.update({
   id: '/figee',
   path: '/figee',
@@ -149,6 +156,11 @@ const NavBulleRoute = NavBulleRouteImport.update({
   path: '/nav-bulle',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RefletRoute = RefletRouteImport.update({
+  id: '/reflet',
+  path: '/reflet',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VideoRoute = VideoRouteImport.update({
   id: '/video',
   path: '/video',
@@ -173,12 +185,14 @@ export interface FileRoutesByFullPath {
   '/computations': typeof ComputationsRoute
   '/contact': typeof ContactRoute
   '/eau': typeof EauRoute
+  '/enseigne': typeof EnseigneRoute
   '/figee': typeof FigeeRoute
   '/labo': typeof LaboRoute
   '/manuscrit': typeof ManuscritRoute
   '/maree': typeof MareeRoute
   '/maree-revue': typeof MareeRevueRoute
   '/nav-bulle': typeof NavBulleRoute
+  '/reflet': typeof RefletRoute
   '/video': typeof VideoRoute
 }
 export interface FileRoutesByTo {
@@ -199,12 +213,14 @@ export interface FileRoutesByTo {
   '/computations': typeof ComputationsRoute
   '/contact': typeof ContactRoute
   '/eau': typeof EauRoute
+  '/enseigne': typeof EnseigneRoute
   '/figee': typeof FigeeRoute
   '/labo': typeof LaboRoute
   '/manuscrit': typeof ManuscritRoute
   '/maree': typeof MareeRoute
   '/maree-revue': typeof MareeRevueRoute
   '/nav-bulle': typeof NavBulleRoute
+  '/reflet': typeof RefletRoute
   '/video': typeof VideoRoute
 }
 export interface FileRoutesById {
@@ -226,12 +242,14 @@ export interface FileRoutesById {
   '/computations': typeof ComputationsRoute
   '/contact': typeof ContactRoute
   '/eau': typeof EauRoute
+  '/enseigne': typeof EnseigneRoute
   '/figee': typeof FigeeRoute
   '/labo': typeof LaboRoute
   '/manuscrit': typeof ManuscritRoute
   '/maree': typeof MareeRoute
   '/maree-revue': typeof MareeRevueRoute
   '/nav-bulle': typeof NavBulleRoute
+  '/reflet': typeof RefletRoute
   '/video': typeof VideoRoute
 }
 export interface FileRouteTypes {
@@ -254,12 +272,14 @@ export interface FileRouteTypes {
     | '/computations'
     | '/contact'
     | '/eau'
+    | '/enseigne'
     | '/figee'
     | '/labo'
     | '/manuscrit'
     | '/maree'
     | '/maree-revue'
     | '/nav-bulle'
+    | '/reflet'
     | '/video'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -280,12 +300,14 @@ export interface FileRouteTypes {
     | '/computations'
     | '/contact'
     | '/eau'
+    | '/enseigne'
     | '/figee'
     | '/labo'
     | '/manuscrit'
     | '/maree'
     | '/maree-revue'
     | '/nav-bulle'
+    | '/reflet'
     | '/video'
   id:
     | '__root__'
@@ -306,12 +328,14 @@ export interface FileRouteTypes {
     | '/computations'
     | '/contact'
     | '/eau'
+    | '/enseigne'
     | '/figee'
     | '/labo'
     | '/manuscrit'
     | '/maree'
     | '/maree-revue'
     | '/nav-bulle'
+    | '/reflet'
     | '/video'
   fileRoutesById: FileRoutesById
 }
@@ -333,12 +357,14 @@ export interface RootRouteChildren {
   ComputationsRoute: typeof ComputationsRoute
   ContactRoute: typeof ContactRoute
   EauRoute: typeof EauRoute
+  EnseigneRoute: typeof EnseigneRoute
   FigeeRoute: typeof FigeeRoute
   LaboRoute: typeof LaboRoute
   ManuscritRoute: typeof ManuscritRoute
   MareeRoute: typeof MareeRoute
   MareeRevueRoute: typeof MareeRevueRoute
   NavBulleRoute: typeof NavBulleRoute
+  RefletRoute: typeof RefletRoute
   VideoRoute: typeof VideoRoute
 }
 
@@ -463,6 +489,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EauRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/enseigne': {
+      id: '/enseigne'
+      path: '/enseigne'
+      fullPath: '/enseigne'
+      preLoaderRoute: typeof EnseigneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/figee': {
       id: '/figee'
       path: '/figee'
@@ -505,6 +538,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NavBulleRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reflet': {
+      id: '/reflet'
+      path: '/reflet'
+      fullPath: '/reflet'
+      preLoaderRoute: typeof RefletRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/video': {
       id: '/video'
       path: '/video'
@@ -533,12 +573,14 @@ const rootRouteChildren: RootRouteChildren = {
   ComputationsRoute: ComputationsRoute,
   ContactRoute: ContactRoute,
   EauRoute: EauRoute,
+  EnseigneRoute: EnseigneRoute,
   FigeeRoute: FigeeRoute,
   LaboRoute: LaboRoute,
   ManuscritRoute: ManuscritRoute,
   MareeRoute: MareeRoute,
   MareeRevueRoute: MareeRevueRoute,
   NavBulleRoute: NavBulleRoute,
+  RefletRoute: RefletRoute,
   VideoRoute: VideoRoute,
 }
 export const routeTree = rootRouteImport
