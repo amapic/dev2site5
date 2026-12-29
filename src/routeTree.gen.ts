@@ -13,6 +13,9 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AtelierRouteImport } from './routes/atelier'
 import { Route as CacheRouteImport } from './routes/cache'
 import { Route as Cache10RouteImport } from './routes/cache-10'
+import { Route as Cache11RouteImport } from './routes/cache-11'
+import { Route as Cache12RouteImport } from './routes/cache-12'
+import { Route as Cache13RouteImport } from './routes/cache-13'
 import { Route as Cache2RouteImport } from './routes/cache-2'
 import { Route as Cache3RouteImport } from './routes/cache-3'
 import { Route as Cache4RouteImport } from './routes/cache-4'
@@ -54,6 +57,21 @@ const CacheRoute = CacheRouteImport.update({
 const Cache10Route = Cache10RouteImport.update({
   id: '/cache-10',
   path: '/cache-10',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Cache11Route = Cache11RouteImport.update({
+  id: '/cache-11',
+  path: '/cache-11',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Cache12Route = Cache12RouteImport.update({
+  id: '/cache-12',
+  path: '/cache-12',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Cache13Route = Cache13RouteImport.update({
+  id: '/cache-13',
+  path: '/cache-13',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Cache2Route = Cache2RouteImport.update({
@@ -172,6 +190,9 @@ export interface FileRoutesByFullPath {
   '/atelier': typeof AtelierRoute
   '/cache': typeof CacheRoute
   '/cache-10': typeof Cache10Route
+  '/cache-11': typeof Cache11Route
+  '/cache-12': typeof Cache12Route
+  '/cache-13': typeof Cache13Route
   '/cache-2': typeof Cache2Route
   '/cache-3': typeof Cache3Route
   '/cache-4': typeof Cache4Route
@@ -200,6 +221,9 @@ export interface FileRoutesByTo {
   '/atelier': typeof AtelierRoute
   '/cache': typeof CacheRoute
   '/cache-10': typeof Cache10Route
+  '/cache-11': typeof Cache11Route
+  '/cache-12': typeof Cache12Route
+  '/cache-13': typeof Cache13Route
   '/cache-2': typeof Cache2Route
   '/cache-3': typeof Cache3Route
   '/cache-4': typeof Cache4Route
@@ -229,6 +253,9 @@ export interface FileRoutesById {
   '/atelier': typeof AtelierRoute
   '/cache': typeof CacheRoute
   '/cache-10': typeof Cache10Route
+  '/cache-11': typeof Cache11Route
+  '/cache-12': typeof Cache12Route
+  '/cache-13': typeof Cache13Route
   '/cache-2': typeof Cache2Route
   '/cache-3': typeof Cache3Route
   '/cache-4': typeof Cache4Route
@@ -259,6 +286,9 @@ export interface FileRouteTypes {
     | '/atelier'
     | '/cache'
     | '/cache-10'
+    | '/cache-11'
+    | '/cache-12'
+    | '/cache-13'
     | '/cache-2'
     | '/cache-3'
     | '/cache-4'
@@ -287,6 +317,9 @@ export interface FileRouteTypes {
     | '/atelier'
     | '/cache'
     | '/cache-10'
+    | '/cache-11'
+    | '/cache-12'
+    | '/cache-13'
     | '/cache-2'
     | '/cache-3'
     | '/cache-4'
@@ -315,6 +348,9 @@ export interface FileRouteTypes {
     | '/atelier'
     | '/cache'
     | '/cache-10'
+    | '/cache-11'
+    | '/cache-12'
+    | '/cache-13'
     | '/cache-2'
     | '/cache-3'
     | '/cache-4'
@@ -344,6 +380,9 @@ export interface RootRouteChildren {
   AtelierRoute: typeof AtelierRoute
   CacheRoute: typeof CacheRoute
   Cache10Route: typeof Cache10Route
+  Cache11Route: typeof Cache11Route
+  Cache12Route: typeof Cache12Route
+  Cache13Route: typeof Cache13Route
   Cache2Route: typeof Cache2Route
   Cache3Route: typeof Cache3Route
   Cache4Route: typeof Cache4Route
@@ -396,6 +435,27 @@ declare module '@tanstack/react-router' {
       path: '/cache-10'
       fullPath: '/cache-10'
       preLoaderRoute: typeof Cache10RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cache-11': {
+      id: '/cache-11'
+      path: '/cache-11'
+      fullPath: '/cache-11'
+      preLoaderRoute: typeof Cache11RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cache-12': {
+      id: '/cache-12'
+      path: '/cache-12'
+      fullPath: '/cache-12'
+      preLoaderRoute: typeof Cache12RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cache-13': {
+      id: '/cache-13'
+      path: '/cache-13'
+      fullPath: '/cache-13'
+      preLoaderRoute: typeof Cache13RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cache-2': {
@@ -560,6 +620,9 @@ const rootRouteChildren: RootRouteChildren = {
   AtelierRoute: AtelierRoute,
   CacheRoute: CacheRoute,
   Cache10Route: Cache10Route,
+  Cache11Route: Cache11Route,
+  Cache12Route: Cache12Route,
+  Cache13Route: Cache13Route,
   Cache2Route: Cache2Route,
   Cache3Route: Cache3Route,
   Cache4Route: Cache4Route,
